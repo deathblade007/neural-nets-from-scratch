@@ -34,6 +34,17 @@ class Value:
     def __sub__(self, other):
         return self + (-other)
 
+    def __pow__(self , other):
+        assert isinstance (other , (int,float)) , "only supporting int/float for now"
+        out = Value(self.data ** other , (self,),f"**{other}")
+        def backward():
+            self.grad += out.grad * ((other) * (self.data ** (other - 1)))
+        out._backward = backward
+        return out
+
+    def __truediv__(self, other):
+        return self * (other ** -1)
+
     def tanh(self):
         x = self.data
         t = (math.exp(2*x) - 1)/(math.exp(2*x) + 1) 
