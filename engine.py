@@ -87,3 +87,5 @@ class Value:
         return self * other
     def __neg__(self):
         return -1.0 * self
+    def __rsub__(self, other):
+        return self + (-other)

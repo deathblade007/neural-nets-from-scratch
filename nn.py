@@ -8,7 +8,7 @@ class Neuron:
 
     def __call__(self,x):
         out = sum((wi*xi for wi,xi in zip(self.w,x)),self.b)
-        act = out.relu()
+        act = out.tanh()
         return act
 
     def parameters(self):
